@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>TechCell | Tienda de Celulares</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f4f7fc 0%, #eef2f5 100%);
+            color: #1a2c3e;
+            line-height: 1.4;
+        }
+
+        /* Header / Navegación */
+        .top-bar {
+            background: #0b1a2e;
+            color: white;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff, #7bc5ff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .logo span {
+            font-size: 0.8rem;
+            background: none;
+            color: #8aaec0;
+            display: block;
+            font-weight: 400;
+        }
+
+        .nav-links a {
+            color: #e0edf5;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #ffb347;
+        }
+
+        .cart-icon {
+            background: #1f3a4b;
+            padding: 8px 16px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .cart-icon:hover {
+            background: #2c4b62;
+        }
+
+        /* Hero / banner */
+        .hero {
+            background: linear-gradient(105deg, #0a2636 0%, #123b4e 100%);
+            margin: 20px 30px;
+            border-radius: 40px;
+            padding: 3rem 2rem;
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        .hero-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.7rem;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 450px;
+        }
+        .hero-badge {
+            background: #ff8c42;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Productos */
+        .container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 25px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-left: 6px solid #ff8c42;
+            padding-left: 20px;
+            color: #0f2b38;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2);
+        }
+
+        .product-img {
+            background: #f0f4f9;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .product-desc {
+            color: #5e6f7e;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+        .price {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #e67e22;
+            margin-bottom: 1rem;
+        }
+        .price small {
+            font-size: 0.8rem;
+            font-weight: normal;
+            color: #6c7e8f;
+        }
+        .btn-add {
+            background: #0b2b39;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-add:hover {
+            background: #e67e22;
+        }
+
+        /* Carrito lateral (modal) */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(3px);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+        .cart-sidebar {
+            width: 380px;
+            background: white;
+            height: 100%;
+            padding: 1.7rem;
+            overflow-y: auto;
+            box-shadow: -5px 0 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .cart-items {
+            flex: 1;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 10px;
+        }
+        .cart-item-info h4 {
+            font-size: 1rem;
+        }
+        .cart-item-price {
+            font-weight: bold;
+            color: #e67e22;
+        }
+        .remove-item {
+            background: none;
+            border: none;
+            color: #b91c1c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+        .cart-total {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+            font-size: 1.3rem;
+            font-weight: 800;
+            display: flex;
+            justify-content: space-between;
+        }
+        .checkout-btn {
+            background: #2c7a47;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .close-cart {
+            background: #4a6272;
+            border: none;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b1a2e;
+            color: #b0c7d9;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 680px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+            .cart-sidebar {
+                width: 100%;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #1e2f3c;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            z-index: 300;
+            transition: 0.2s;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="logo">
+        <h1>📱 TechCell</h1>
+        <span>La mejor tienda móvil</span>
+    </div>
+    <div class="nav-links">
+        <a href="#">Inicio</a>
+        <a href="#">Ofertas</a>
+        <a href="#">Accesorios</a>
+        <a href="#">Contacto</a>
+    </div>
+    <div class="cart-icon" id="openCartBtn">
+        🛒 Carrito <span id="cartCount">0</span>
+    </div>
+</div>
+
+<div class="hero">
+    <div class="hero-text">
+        <h2>📲 Potencia en tus manos</h2>
+        <p>Los últimos modelos, rendimiento y estilo. Envío gratis y garantía extendida.</p>
+    </div>
+    <div class="hero-badge">
+        🔥 Hasta 24% OFF en flagships
+    </div>
+</div>
+
+<div class="container">
+    <div class="section-title">✨ Top ventas</div>
+    <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<footer>
+    <p>TechCell — tecnología que te conecta | ⚡ Tienda oficial online</p>
+    <p style="margin-top: 10px; font-size: 0.8rem;">© 2025 - Todos los derechos reservados</p>
+</footer>
+
+<!-- Carrito lateral -->
+<div id="cartOverlay" class="cart-overlay">
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h2>🛍️ Mi carrito</h2>
+            <button class="close-cart" id="closeCartBtn">✖ Cerrar</button>
+        </div>
+        <div id="cartItemsList" class="cart-items">
+            <p style="text-align: center; color: gray;">Tu carrito está vacío</p>
+        </div>
+        <div class="cart-total">
+            <span>Total:</span>
+            <span id="cartTotalPrice">$0</span>
+        </div>
+        <button class="checkout-btn" id="checkoutBtn">✅ Finalizar compra</button>
+    </div>
+</div>
+
+<!-- toast -->
+<div id="toastMessage" style="display: none;" class="toast-msg"></div>
+
+<script>
+    // Base de datos de celulares
+    const products = [
+        { id: 1, name: "iPhone 15 Pro", desc: "A17 Pro, 256GB, cámara 48MP", price: 13999, emoji: "🍏", stock: true },
+        { id: 2, name: "Samsung Galaxy S24 Ultra", desc: "Pantalla 6.8'', 12GB RAM, S Pen", price: 12499, emoji: "🤖", stock: true },
+        { id: 3, name: "Xiaomi 13T Pro", desc: "144Hz, 120W carga, 512GB", price: 8999, emoji: "⚡", stock: true },
+        { id: 4, name: "Google Pixel 8 Pro", desc: "IA pura, cámara profesional", price: 10999, emoji: "📸", stock: true },
+        { id: 5, name: "Motorola Edge 40", desc: "Resistente al agua, 256GB", price: 6999, emoji: "🔋", stock: true },
+        { id: 6, name: "OnePlus 12", desc: "Snapdragon 8 Gen 3, 16GB RAM", price: 10499, emoji: "💨", stock: true }
+    ];
+
+    // Carrito: array de objetos { id, name, price, quantity }
+    let cart = [];
+
+    // Elementos DOM
+    const productsGrid = document.getElementById("productsGrid");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const cartItemsList = document.getElementById("cartItemsList");
+    const cartTotalPriceSpan = document.getElementById("cartTotalPrice");
+    const cartCountSpan = document.getElementById("cartCount");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const toastMsgDiv = document.getElementById("toastMessage");
+
+    function showToast(text, duration = 2000) {
+        toastMsgDiv.innerText = text;
+        toastMsgDiv.style.display = "block";
+        setTimeout(() => {
+            toastMsgDiv.style.display = "none";
+        }, duration);
+    }
+
+    // Guardar carrito en localStorage
+    function saveCart() {
+        localStorage.setItem("techcell_cart", JSON.stringify(cart));
+    }
+
+    // Cargar carrito
+    function loadCart() {
+        const saved = localStorage.getItem("techcell_cart");
+        if (saved) {
+            try {
+                cart = JSON.parse(saved);
+                if (!Array.isArray(cart)) cart = [];
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+        }
+        renderCartUI();
+        updateCartCounter();
+    }
+
+    // Agregar producto
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+
+        const existing = cart.find(item => item.id === productId);
+        if (existing) {
+            existing.quantity += 1;
+            showToast(`📱 +1 ${product.name} · Total: ${existing.quantity} unidades`);
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: 1
+            });
+            showToast(`✨ ${product.name} agregado al carrito`);
+        }
+        saveCart();
+        renderCartUI();
+        updateCartCounter();
+    }
+
+    // Eliminar item individual
+    function removeFromCart(productId, removeAll = false) {
+        const index = cart.findIndex(item => item.id === productId);
+        if (index === -1) return;
+
+        if (removeAll || cart[index].quantity === 1) {
+            cart.splice(index, 1);
+            showToast(`🗑️ Producto eliminado del carrito`);
+        } else {
+            cart[index].quantity -= 1;
+            showToast(`➖ Se quitó una unidad`);
+        }
+        saveCart();
+        renderCartUI();
+        updateCartCounter();
+    }
+
+    // Actualizar contador superior
+    function updateCartCounter() {
+        const totalItems = cart.reduce((acc, item) => acc + item.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+    }
+
+    // Renderizar carrito lateral
+    function renderCartUI() {
+        if (!cartItemsList) return;
+
+        if (cart.length === 0) {
+            cartItemsList.innerHTML = `<p style="text-align: center; color: gray;">🛒 Tu carrito está vacío</p>`;
+            cartTotalPriceSpan.innerText = `$0`;
+            return;
+        }
+
+        let html = '';
+        let total = 0;
+        cart.forEach(item => {
+            const subtotal = item.price * item.quantity;
+            total += subtotal;
+            html += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <small>Cantidad: ${item.quantity} x $${item.price.toLocaleString()}</small>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span class="cart-item-price">$${subtotal.toLocaleString()}</span>
+                        <button class="remove-item" data-id="${item.id}" data-action="decrease">−</button>
+                        <button class="remove-item" data-id="${item.id}" data-action="removeAll" style="color:#a00;">✖</button>
+                    </div>
+                </div>
+            `;
+        });
+        cartItemsList.innerHTML = html;
+        cartTotalPriceSpan.innerText = `$${total.toLocaleString()}`;
+
+        // event listeners para botones dentro del carrito (después de renderizar)
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute('data-id'));
+                const action = btn.getAttribute('data-action');
+                if (action === 'decrease') {
+                    removeFromCart(id, false);
+                } else if (action === 'removeAll') {
+                    removeFromCart(id, true);
+                }
+            });
+        });
+    }
+
+    // Cerrar / abrir carrito
+    function openCart() {
+        cartOverlay.style.display = "flex";
+        document.body.style.overflow = "hidden";
+        renderCartUI(); 
+    }
+    function closeCart() {
+        cartOverlay.style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    // Finalizar compra (simulación)
+    function checkout() {
+        if (cart.length === 0) {
+            showToast("❌ No hay productos en el carrito", 1500);
+            return;
+        }
+        const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+        showToast(`🎉 ¡Compra realizada! Total: ${cartTotalPriceSpan.innerText} | Gracias por tu pedido.`, 3000);
+        cart = [];
+        saveCart();
+        renderCartUI();
+        updateCartCounter();
+        closeCart();
+    }
+
+    // Renderizar productos en grid
+    function renderProducts() {
+        if (!productsGrid) return;
+        productsGrid.innerHTML = "";
+        products.forEach(prod => {
+            const card = document.createElement("div");
+            card.classList.add("product-card");
+            card.innerHTML = `
+                <div class="product-img">
+                    ${prod.emoji} 📱
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${prod.name}</div>
+                    <div class="product-desc">${prod.desc}</div>
+                    <div class="price">$${prod.price.toLocaleString()} <small>MXN</small></div>
+                    <button class="btn-add" data-id="${prod.id}">➕ Agregar al carrito</button>
+                </div>
+            `;
+            productsGrid.appendChild(card);
+        });
+
+        // eventos botones agregar
+        document.querySelectorAll('.btn-add').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute('data-id'));
+                addToCart(id);
+            });
+        });
+    }
+
+    // Cerrar carrito al hacer click fuera del sidebar
+    cartOverlay.addEventListener('click', (e) => {
+        if (e.target === cartOverlay) closeCart();
+    });
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    checkoutBtn.addEventListener('click', checkout);
+
+    // inicializar todo
+    function init() {
+        renderProducts();
+        loadCart();     // carga carrito y actualiza UI
+        updateCartCounter();
+    }
+    init();
+</script>
+</body>
+</html>
